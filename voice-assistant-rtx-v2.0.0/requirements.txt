@@ -1,0 +1,31 @@
+# Core Dependencies
+faster-whisper>=1.0.0
+openwakeword>=0.6.0
+pyaudio>=0.2.14
+webrtcvad>=2.0.10
+sounddevice>=0.4.6
+soundfile>=0.12.1
+numpy>=1.26.0
+
+# TTS
+kokoro>=0.3.4
+
+# LLM
+requests>=2.31.0
+
+# UI/UX
+rich>=13.0.0
+colorama>=0.4.6
+
+# Input/Vision
+pyautogui>=0.9.54
+pynput>=1.7.6
+pillow>=10.0.0
+
+# Config
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# ML Dependencies
+onnxruntime>=1.16.0
+scikit-learn>=1.3.0

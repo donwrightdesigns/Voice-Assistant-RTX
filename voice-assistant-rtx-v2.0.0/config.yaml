@@ -1,0 +1,66 @@
+# Ultimate Voice Assistant Configuration (RTX Edition)
+
+# --- Interaction Mode ---
+mode: "hotkey"           # "hotkey" (push-to-talk) or "vad" (auto-detect)
+wake_mode: "porcupine"   # "porcupine" (keywords) or "vad" (energy)
+
+# --- Hotkeys ---
+hotkeys:
+  conversation: "ctrl+f2"
+  dictation: "ctrl+f1"
+  ai_typing: "ctrl+f3"
+  screen_ai: "ctrl+f4"
+  reset: "ctrl+f8"
+  exit: "escape"
+
+# --- Speech-to-Text (Whisper) ---
+stt:
+  profile: "medium"
+  profiles:
+    fast: "tiny.en"
+    medium: "base.en"
+    advanced: "large-v3"
+  device: "auto"
+  compute_type: "int8"
+
+# --- Text-to-Speech (Kokoro) ---
+tts:
+  # engine: "auto"       # Auto = Kokoro -> Windows fallback
+  voice: "af_heart"      # Options: af_heart, am_adam, bf_emma
+  fallback: true
+
+# --- LLM (Ollama) ---
+llm:
+  provider: "ollama"
+  ollama:
+    base_url: "http://localhost:11434"
+    active_profile: "balanced"
+    profiles:
+      smooth: "qwen2.5-vl:3b"      # Fast, low-latency, light vision
+      vision: "qwen3-vl:8b"        # Screenshot analysis, UI understanding
+      balanced: "gemma3:12b"       # General intelligence, conversation
+      power: "devstral-small-2:24b" # Coding, reasoning, planning
+
+# --- Audio Feedback ---
+audio_feedback:
+  enabled: true
+  sounds:
+    startup: "start.wav"
+    start: "start.wav"
+    wake: "start.wav"
+    stop: "stop.wav"
+    screenshot: "shutter.wav"
+    error: "error.wav"
+
+# --- System ---
+prompts:
+  system_prompt: |
+    You are a helpful AI assistant. Keep answers concise (under 50 words).
+    Be direct and push all angles of any project or discussion - no such thing as binary - always considering opposite thought or angle.
+
+screenshot:
+  enabled: true
+  max_width: 1024
+
+advanced:
+  lock_file: "voice_assistant.lock"
